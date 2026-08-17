@@ -1,15 +1,17 @@
-pipleline{
-agent way
-stages{
-stage('compile'){
-steps {
-sh 'javac Adddition.java'
-}
-}
-stage('Run'){
-steps{
-sh 'java Addition'
-}
-}
-}
+pipeline {
+    agent any
+
+    stages {
+        stage('Compile') {
+            steps {
+                sh 'javac HelloWorld.java'
+            }
+        }
+
+        stage('Run') {
+            steps {
+                sh 'java HelloWorld'
+            }
+        }
+    }
 }
